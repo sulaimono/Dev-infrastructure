@@ -41,7 +41,7 @@ jobs:
           exit-code: '1'
           severity: 'CRITICAL,HIGH'
 
-  build:
+  deploy-infra:
     runs-on: ubuntu-latest
     needs: security-checks
 
