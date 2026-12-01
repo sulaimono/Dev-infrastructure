@@ -12,6 +12,8 @@ concurrency:
 
 
 jobs:
+
+  # 1st Job to run security checks
   security-checks:
     runs-on: ubuntu-latest
 
@@ -41,13 +43,11 @@ jobs:
           exit-code: '1'
           severity: 'CRITICAL,HIGH'
 
+  # 2nd Job to deploy the infra
+  # this job will only run if the security-checks job is successful
   deploy-infra:
     runs-on: ubuntu-latest
     needs: security-checks
-
-    defaults:
-      run:
-        working-directory: Dev
 
     permissions:
       id-token: write
@@ -68,9 +68,7 @@ jobs:
         with:
           terraform_version: "1.16.6"
 
-          #terraform fmt
       - name: Terraform Fmt
-        working-directory: .
         run: terraform fmt -check -recursive
 
       - name: Write the terraform tvars
