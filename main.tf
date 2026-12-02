@@ -66,7 +66,7 @@ resource "helm_release" "argocd_self" {
   name       = "argocd-self"
   repository = "https://argoproj.github.io/argo-helm"
   chart      = "argocd-apps"
-  version    = var.argocd_apps_chart_version   # pin this too
+  version    = var.argocd_apps_chart_version # pin this too
   namespace  = "argocd"
 
   values = [yamlencode({
@@ -79,7 +79,7 @@ resource "helm_release" "argocd_self" {
             repoURL        = "https://argoproj.github.io/argo-helm"
             chart          = "argo-cd"
             targetRevision = var.argocd_chart_version
-            helm           = { valueFiles = ["$values/config/argocd-values.yaml"] }   # <- path fixed
+            helm           = { valueFiles = ["$values/config/argocd-values.yaml"] } # <- path fixed
           },
           {
             repoURL        = var.gitops_repo_url
@@ -92,7 +92,7 @@ resource "helm_release" "argocd_self" {
       }
 
       realmile = {
-        namespace = "argocd"            # where the Application object lives (always argocd)
+        namespace = "argocd" # where the Application object lives (always argocd)
         project   = "default"
         source = {
           repoURL        = var.gitops_repo_url
@@ -101,10 +101,10 @@ resource "helm_release" "argocd_self" {
         }
         destination = {
           server    = "https://kubernetes.default.svc"
-          namespace = "realmile"        # where your app runs
+          namespace = "realmile" # where your app runs
         }
         syncPolicy = {
-          automated   = { prune = true, selfHeal = true }
+          automated = { prune = true, selfHeal = true }
         }
       }
     }
