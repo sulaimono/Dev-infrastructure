@@ -31,13 +31,13 @@ module "eks" {
   cluster_admin_arns = var.cluster_admin_arns
 }
 
-/*
+
 resource "helm_release" "argocd" {
   name             = "argocd"
   repository       = "https://argoproj.github.io/argo-helm"
   chart            = "argo-cd"
   version          = var.argocd_chart_version
-  namespace        = var.namespace
+  namespace        = "argocd"
   create_namespace = true
   wait             = true
   atomic           = true
@@ -59,6 +59,56 @@ resource "helm_release" "argocd" {
     }),
   ]
 
-  depends_on = [module.eks] # waits for the access entries, not just the cluster
+  depends_on = [module.eks]
 }
-*/
+
+resource "helm_release" "argocd_self" {
+  name       = "argocd-self"
+  repository = "https://argoproj.github.io/argo-helm"
+  chart      = "argocd-apps"
+  version    = var.argocd_apps_chart_version   # pin this too
+  namespace  = "argocd"
+
+  values = [yamlencode({
+    applications = {
+      argocd = {
+        namespace = "argocd"
+        project   = "default"
+        sources = [
+          {
+            repoURL        = "https://argoproj.github.io/argo-helm"
+            chart          = "argo-cd"
+            targetRevision = var.argocd_chart_version
+            helm           = { valueFiles = ["$values/config/argocd-values.yaml"] }   # <- path fixed
+          },
+          {
+            repoURL        = var.gitops_repo_url
+            targetRevision = "main"
+            ref            = "values"
+          }
+        ]
+        destination = { server = "https://kubernetes.default.svc", namespace = "argocd" }
+        syncPolicy  = { automated = { prune = true, selfHeal = true } }
+      }
+
+      realmile = {
+        namespace = "argocd"            # where the Application object lives (always argocd)
+        project   = "default"
+        source = {
+          repoURL        = var.gitops_repo_url
+          targetRevision = "main"
+          path           = "."
+        }
+        destination = {
+          server    = "https://kubernetes.default.svc"
+          namespace = "realmile"        # where your app runs
+        }
+        syncPolicy = {
+          automated   = { prune = true, selfHeal = true }
+        }
+      }
+    }
+  })]
+
+  depends_on = [helm_release.argocd]
+}

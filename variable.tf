@@ -48,17 +48,23 @@ variable "cluster_admin_arns" {
   type        = list(string)
 }
 
-# variable "gitops_ssh_private_key" {
-#   description = "Ssh Private Key"
-#   type        = string
-# }
+variable "gitops_ssh_private_key" {
+  description = "Ssh Private Key"
+  type        = string
+  sensitive   = true
+}
 
-# variable "gitops_repo_url" {
-#   description = "gitops repo url"
-#   type        = string
-# }
+variable "gitops_repo_url" {
+  description = "gitops repo url"
+  type        = string
+}
 
-# variable "argocd_chart_version" {
-#   description = "Chart Version"
-#   type        = string
-# }
+variable "argocd_chart_version" {
+  description = "Chart Version"
+  type        = string
+}
+
+variable "argocd_apps_chart_version" {
+  description = "Argocd-Apps Chart Version"
+  type        = string
+}

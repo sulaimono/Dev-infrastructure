@@ -10,6 +10,9 @@ concurrency:
   group: terraform-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  TF_VAR_gitops_ssh_private_key: ${{ secrets.GITOPS_SSH_KEY }}
+
 
 jobs:
 

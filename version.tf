@@ -7,11 +7,10 @@ terraform {
       version = "~> 6.21"
     }
 
-    # to re-insert later
-    # helm = {
-    #   source  = "hashicorp/helm"
-    #   version = "~> 3.0"
-    # }
+    helm = {
+      source  = "hashicorp/helm"
+      version = "~> 3.0"
+    }
   }
 
 }
