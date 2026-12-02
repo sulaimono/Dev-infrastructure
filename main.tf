@@ -31,7 +31,7 @@ module "eks" {
   cluster_admin_arns = var.cluster_admin_arns
 }
 
-
+# Helm release to install ArgoCD in the EKS cluster
 resource "helm_release" "argocd" {
   name             = "argocd"
   repository       = "https://argoproj.github.io/argo-helm"
@@ -62,6 +62,7 @@ resource "helm_release" "argocd" {
   depends_on = [module.eks]
 }
 
+# Helm release in setup my applications in ArgoCD, including the ArgoCD application itself (argocd-self).
 resource "helm_release" "argocd_self" {
   name       = "argocd-self"
   repository = "https://argoproj.github.io/argo-helm"
@@ -71,6 +72,8 @@ resource "helm_release" "argocd_self" {
 
   values = [yamlencode({
     applications = {
+
+      # 1st Application: ArgoCD itself, to manage its own configuration and updates
       argocd = {
         namespace = "argocd"
         project   = "default"
@@ -91,6 +94,7 @@ resource "helm_release" "argocd_self" {
         syncPolicy  = { automated = { prune = true, selfHeal = true } }
       }
 
+      # 2nd Application: realmile, the application we want to deploy and manage with ArgoCD
       realmile = {
         namespace = "argocd" # where the Application object lives (always argocd)
         project   = "default"
