@@ -38,11 +38,6 @@ variable "cluster_version" {
   type        = string
 }
 
-# variable "namespace" {
-#   description = "The ArgoCD namespace"
-#   type        = string
-# }
-
 variable "cluster_admin_arns" {
   description = "Cluster admin role for the project"
   type        = list(string)
@@ -67,4 +62,21 @@ variable "argocd_chart_version" {
 variable "argocd_apps_chart_version" {
   description = "Argocd-Apps Chart Version"
   type        = string
+}
+
+variable "kube_prometheus_stack_version" {
+  description = "Kube Prometheus Stack Chart Version"
+  type        = string
+}
+
+variable "grafana_admin_password" {
+  description = "Grafana Admin Password"
+  type        = string
+  sensitive   = true
+}
+
+variable "slack_webhook_url" {
+  description = "Slack Webhook URL for Grafana Alerts"
+  type        = string
+  sensitive   = true
 }
