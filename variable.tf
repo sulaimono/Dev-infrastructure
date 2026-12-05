@@ -80,3 +80,13 @@ variable "slack_webhook_url" {
   type        = string
   sensitive   = true
 }
+
+variable "namespace" {
+  description = "Namespace for ArgoCD"
+  type        = string
+}
+
+variable "namespace_kube_prometheus_stack" {
+  description = "Namespace for Kube Prometheus Stack"
+  type        = string
+}

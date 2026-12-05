@@ -12,14 +12,14 @@ module "vpc" {
 }
 
 module "iam" {
-  source = "git::https://github.com/sulaimono/modules.git//aws_iam?ref=v1.0.0"
+  source = "git::https://github.com/sulaimono/modules.git//aws_iam?ref=v1.1.0"
 
   project_name = var.project_name
 }
 
 
 module "eks" {
-  source = "git::https://github.com/sulaimono/modules.git//aws_eks?ref=v1.0.0"
+  source = "git::https://github.com/sulaimono/modules.git//aws_eks?ref=v1.1.0"
 
   project_name       = var.project_name
   cluster_role_arn   = module.iam.cluster_role_arn
@@ -29,4 +29,18 @@ module "eks" {
   priv_subnet2       = module.vpc.priv_subnet2
   depends_on         = [module.iam]
   cluster_admin_arns = var.cluster_admin_arns
+}
+
+module "helm_release" {
+  source = "git::https://github.com/sulaimono/modules.git//helm_release?ref=v1.1.0"
+
+  argocd_chart_version            = var.argocd_chart_version
+  argocd_apps_chart_version       = var.argocd_apps_chart_version
+  gitops_repo_url                 = var.gitops_repo_url
+  gitops_ssh_private_key          = var.gitops_ssh_private_key
+  namespace                       = var.namespace
+  grafana_admin_password          = var.grafana_admin_password
+  kube_prometheus_stack_version   = var.kube_prometheus_stack_version
+  slack_webhook_url               = var.slack_webhook_url
+  namespace_kube_prometheus_stack = var.namespace_kube_prometheus_stack
 }
