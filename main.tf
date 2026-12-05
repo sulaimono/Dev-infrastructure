@@ -1,5 +1,5 @@
 module "vpc" {
-  source = "git::https://github.com/sulaimono/modules.git//aws_vpc?ref=v1.0.0"
+  source = "git::https://github.com/sulaimono/modules.git//aws_vpc?ref=v1.1.1"
 
   project_name            = var.project_name
   aws_region              = var.aws_region
@@ -12,14 +12,14 @@ module "vpc" {
 }
 
 module "iam" {
-  source = "git::https://github.com/sulaimono/modules.git//aws_iam?ref=v1.1.0"
+  source = "git::https://github.com/sulaimono/modules.git//aws_iam?ref=v1.1.1"
 
   project_name = var.project_name
 }
 
 
 module "eks" {
-  source = "git::https://github.com/sulaimono/modules.git//aws_eks?ref=v1.1.0"
+  source = "git::https://github.com/sulaimono/modules.git//aws_eks?ref=v1.1.1"
 
   project_name       = var.project_name
   cluster_role_arn   = module.iam.cluster_role_arn
@@ -32,7 +32,7 @@ module "eks" {
 }
 
 module "helm_release" {
-  source = "git::https://github.com/sulaimono/modules.git//helm_release?ref=v1.1.0"
+  source = "git::https://github.com/sulaimono/modules.git//helm_release?ref=v1.1.1"
 
   argocd_chart_version            = var.argocd_chart_version
   argocd_apps_chart_version       = var.argocd_apps_chart_version
@@ -43,4 +43,6 @@ module "helm_release" {
   kube_prometheus_stack_version   = var.kube_prometheus_stack_version
   slack_webhook_url               = var.slack_webhook_url
   namespace_kube_prometheus_stack = var.namespace_kube_prometheus_stack
+
+  depends_on = [module.eks]
 }
