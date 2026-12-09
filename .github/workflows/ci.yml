@@ -1,15 +1,20 @@
 
 name: CI
 
+# This workflow will run on every push to the main branch and on every pull request targeting the main branch.
 on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
 
+# This will allow only one run at a time and will not cancel any in-progress runs
 concurrency:
   group: terraform-${{ github.ref }}
   cancel-in-progress: false
 
+# Generated ssh key to communicate between the environment repo and the gitops repo
+# Private key is stored in the Gitops repo as a deployed key and is used to authenticate the gitops repo
 env:
   TF_VAR_gitops_ssh_private_key: ${{ secrets.GITOPS_SSH_KEY }}
 
@@ -74,6 +79,7 @@ jobs:
       - name: Terraform Fmt
         run: terraform fmt -check -recursive
 
+      # Copy over the terraform.tfvars file from the secrets to the working directory
       - name: Write the terraform tvars
         env:
           TFVARS: ${{ secrets.TFVARS }}

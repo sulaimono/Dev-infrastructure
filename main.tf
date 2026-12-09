@@ -1,5 +1,5 @@
 module "vpc" {
-  source = "git::https://github.com/sulaimono/modules.git//aws_vpc?ref=v1.1.1"
+  source = "git::https://github.com/sulaimono/modules.git//aws_vpc?ref=v2.0"
 
   project_name            = var.project_name
   aws_region              = var.aws_region
@@ -12,14 +12,14 @@ module "vpc" {
 }
 
 module "iam" {
-  source = "git::https://github.com/sulaimono/modules.git//aws_iam?ref=v1.1.1"
+  source = "git::https://github.com/sulaimono/modules.git//aws_iam?ref=v2.0"
 
   project_name = var.project_name
 }
 
 
 module "eks" {
-  source = "git::https://github.com/sulaimono/modules.git//aws_eks?ref=v1.1.1"
+  source = "git::https://github.com/sulaimono/modules.git//aws_eks?ref=v2.0"
 
   project_name       = var.project_name
   cluster_role_arn   = module.iam.cluster_role_arn
@@ -32,7 +32,7 @@ module "eks" {
 }
 
 module "helm_release" {
-  source = "git::https://github.com/sulaimono/modules.git//helm_release?ref=v1.1.1"
+  source = "git::https://github.com/sulaimono/modules.git//helm_release?ref=v2.0"
 
   argocd_chart_version            = var.argocd_chart_version
   argocd_apps_chart_version       = var.argocd_apps_chart_version
